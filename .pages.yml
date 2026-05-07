@@ -168,6 +168,104 @@ content:
             hidden: true
             readonly: true
 
+      - name: contact_page
+        label: Contact Page
+        type: file
+        path: content/contact.md
+        format: yaml-frontmatter
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Intro Text
+            type: rich-text
+            options:
+              format: markdown
+              rename: safe
+          - name: menu
+            label: Menu
+            type: object
+            fields:
+              - name: main
+                label: Main Navigation
+                type: object
+                fields:
+                  - name: name
+                    label: Link Label
+                    type: string
+                  - name: weight
+                    label: Sort Order
+                    type: number
+          - name: contact_form
+            label: Contact Form
+            type: object
+            fields:
+              - name: name_label
+                label: Name Field Label
+                type: string
+              - name: address_label
+                label: Address Field Label
+                type: string
+              - name: address_help
+                label: Address Help Text
+                type: rich-text
+                options:
+                  format: markdown
+                  rename: safe
+              - name: phone_label
+                label: Phone Field Label
+                type: string
+              - name: email_label
+                label: Email Field Label
+                type: string
+              - name: message_label
+                label: Message Field Label
+                type: string
+              - name: message_help
+                label: Message Help Text
+                type: rich-text
+                options:
+                  format: markdown
+                  rename: safe
+              - name: submit_label
+                label: Submit Button Label
+                type: string
+          - name: content_img
+            label: Content Image
+            type: object
+            fields:
+              - name: enabled
+                label: Enabled
+                type: boolean
+              - name: alt
+                label: Alt Text
+                type: string
+              - name: path
+                label: Image
+                type: image
+          - name: sidebar
+            label: Sidebar
+            type: object
+            hidden: true
+            fields:
+              - name: enabled
+                label: Enabled
+                type: boolean
+              - name: side
+                label: Side
+                type: select
+                options:
+                  values:
+                    - left
+                    - right
+          - name: layout
+            label: Layout
+            type: string
+            hidden: true
+            readonly: true
+
       - name: footer
         label: Footer
         type: file
@@ -352,6 +450,7 @@ content:
         subfolders: false
         exclude:
           - _index.md
+          - contact.md
           - posts/**
         view:
           primary: title

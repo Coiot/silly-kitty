@@ -1,4 +1,13 @@
 {{ define "content" }}
+    {{ $form := .Params.contact_form | default dict }}
+    {{ $nameLabel := default "Name" $form.name_label }}
+    {{ $addressLabel := default "Address/Location" $form.address_label }}
+    {{ $addressHelp := default "If requesting advice or assistance, it is very helpful if you include your address, or at least the city/general area. This helps us more quickly determine how best we can help. We do not share your private information with anyone without your consent." $form.address_help }}
+    {{ $phoneLabel := default "Phone Number" $form.phone_label }}
+    {{ $emailLabel := default "Email" $form.email_label }}
+    {{ $messageLabel := default "Message" $form.message_label }}
+    {{ $messageHelp := default "Please give as much detail as possible when requesting help, such as the number of cats/kittens in need, if any are pregnant or injured, and any challenges you suspect may have an impact on trapping." $form.message_help }}
+    {{ $submitLabel := default "Send Message" $form.submit_label }}
 
     <!-- Main -->
     <section id="main" class="wrapper">
@@ -17,35 +26,35 @@
 
                     <div class="row gtr-uniform gtr-50">
                         <div class="col-12">
-                            <label for="contact-name">Name</label>
+                            <label for="contact-name">{{ $nameLabel }}</label>
                             <input type="text" name="name" id="contact-name" autocomplete="name" required />
                         </div>
 
                         <div class="col-12">
-                            <label for="contact-address">Address/Location</label>
+                            <label for="contact-address">{{ $addressLabel }}</label>
                             <textarea name="address-location" id="contact-address" rows="3" autocomplete="street-address" aria-describedby="contact-address-help" required></textarea>
-                            <p id="contact-address-help">If requesting advice or assistance, it is very helpful if you include your address, or at least the city/general area. This helps us more quickly determine how best we can help. We do not share your private information with anyone without your consent.</p>
+                            <div id="contact-address-help">{{ partial "markdownify-block" $addressHelp }}</div>
                         </div>
 
                         <div class="col-6 col-12-xsmall">
-                            <label for="contact-phone">Phone Number</label>
+                            <label for="contact-phone">{{ $phoneLabel }}</label>
                             <input type="tel" name="phone" id="contact-phone" autocomplete="tel" />
                         </div>
 
                         <div class="col-6 col-12-xsmall">
-                            <label for="contact-email">Email</label>
+                            <label for="contact-email">{{ $emailLabel }}</label>
                             <input type="email" name="email" id="contact-email" autocomplete="email" required />
                         </div>
 
                         <div class="col-12">
-                            <label for="contact-message">Message</label>
+                            <label for="contact-message">{{ $messageLabel }}</label>
                             <textarea name="message" id="contact-message" rows="7" required aria-describedby="contact-message-help"></textarea>
-                            <p id="contact-message-help">Please give as much detail as possible when requesting help, such as the number of cats/kittens in need, if any are pregnant or injured, and any challenges you suspect may have an impact on trapping.</p>
+                            <div id="contact-message-help">{{ partial "markdownify-block" $messageHelp }}</div>
                         </div>
 
                         <div class="col-12">
                             <ul class="actions">
-                                <li><input type="submit" value="Send Message" class="primary" /></li>
+                                <li><input type="submit" value="{{ $submitLabel }}" class="primary" /></li>
                             </ul>
                         </div>
                     </div>

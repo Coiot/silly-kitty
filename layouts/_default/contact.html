@@ -1,0 +1,57 @@
+{{ define "content" }}
+
+    <!-- Main -->
+    <section id="main" class="wrapper">
+        <div class="inner">
+            <header class="major">
+                <h2>{{ .Title }}</h2>
+                {{ partial "markdownify-block" .Params.subtitle }}
+            </header>
+
+            <div class="content">
+                <form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact" />
+                    <p hidden>
+                        <label>Do not fill this out: <input name="bot-field" /></label>
+                    </p>
+
+                    <div class="row gtr-uniform gtr-50">
+                        <div class="col-12">
+                            <label for="contact-name">Name</label>
+                            <input type="text" name="name" id="contact-name" autocomplete="name" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="contact-address">Address/Location</label>
+                            <textarea name="address-location" id="contact-address" rows="3" autocomplete="street-address" aria-describedby="contact-address-help" required></textarea>
+                            <p id="contact-address-help">If requesting advice or assistance, it is very helpful if you include your address, or at least the city/general area. This helps us more quickly determine how best we can help. We do not share your private information with anyone without your consent.</p>
+                        </div>
+
+                        <div class="col-6 col-12-xsmall">
+                            <label for="contact-phone">Phone Number</label>
+                            <input type="tel" name="phone" id="contact-phone" autocomplete="tel" />
+                        </div>
+
+                        <div class="col-6 col-12-xsmall">
+                            <label for="contact-email">Email</label>
+                            <input type="email" name="email" id="contact-email" autocomplete="email" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="contact-message">Message</label>
+                            <textarea name="message" id="contact-message" rows="7" required aria-describedby="contact-message-help"></textarea>
+                            <p id="contact-message-help">Please give as much detail as possible when requesting help, such as the number of cats/kittens in need, if any are pregnant or injured, and any challenges you suspect may have an impact on trapping.</p>
+                        </div>
+
+                        <div class="col-12">
+                            <ul class="actions">
+                                <li><input type="submit" value="Send Message" class="primary" /></li>
+                            </ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+{{ end }}

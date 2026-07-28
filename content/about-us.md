@@ -20,6 +20,13 @@ link_groups:
         url: https://www.walmart.com/registry/RR/9482af33-65a4-4712-a29b-bfa17775acf2
       - label: Amazon wish list
         url: https://a.co/2rfCcMJ
+  - title: Wear Your Support!
+    text: >
+      Shop NWA CCP shirts and accessories to show your love of community cats and
+      to support our spay/neuter efforts
+    links:
+      - label: Visit our Bonfire store
+        url: https://www.bonfire.com/store/nwa-community-cat-project/
 content_img:
   enabled: false
   url: "#"

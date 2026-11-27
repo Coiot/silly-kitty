@@ -21,9 +21,8 @@ link_groups:
       - label: Amazon wish list
         url: https://a.co/2rfCcMJ
   - title: Wear Your Support!
-    text: >
-      Shop NWA CCP shirts and accessories to show your love of community cats and
-      to support our spay/neuter efforts
+    text: Shop NWA CCP shirts and accessories to show your love of community cats
+      and to support our spay/neuter efforts
     links:
       - label: Visit our Bonfire store
         url: https://www.bonfire.com/store/nwa-community-cat-project/
@@ -45,4 +44,4 @@ If you would like to volunteer to help community cats in NWA, please email us wi
 
 If you are caring for, or know of cats who need assistance, use the contact details below and include details about the cat(s) in need, your location, and a phone number where we can reach you.
 
-For donated supplies, we are always glad to receive humane cat traps, small cat carriers, cat food, storage totes for shelters and feeding stations, bleach, laundry detergent, fluids (Lactated Ringers), syringes, paper towels, large plastic trash bags, KMR kitten formula, and gift cards from stores such as Walmart, Chewy, Petco, and PetSmart.
+For donated supplies, we are always glad to receive humane cat traps, small cat carriers, cat food, storage totes for shelters and feeding stations, bleach, laundry detergent, fluids (Lactated Ringers), syringes, paper towels, large plastic trash bags, and gift cards from stores such as Walmart, Chewy, Petco, and PetSmart.

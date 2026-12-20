@@ -2,31 +2,31 @@
 <footer id="footer">
     <div class="content">
         <div class="inner">
-            {{ if .Site.Data.footer.about.enabled }}
+            {{ if hugo.Data.footer.about.enabled }}
                 <section class="about">
-                    <h3>{{ .Site.Data.footer.about.title }}</h3>
-                    {{ partial "markdownify-block" .Site.Data.footer.about.text }}
-                    {{ if .Site.Data.footer.about.actions }}
+                    <h3>{{ hugo.Data.footer.about.title }}</h3>
+                    {{ partial "markdownify-block" hugo.Data.footer.about.text }}
+                    {{ if hugo.Data.footer.about.actions }}
                         <ul class="actions">
-                            {{ range $action := .Site.Data.footer.about.actions }}
+                            {{ range $action := hugo.Data.footer.about.actions }}
                                 <li><a href="{{ if strings.HasPrefix $action.url "#" }}{{ $action.url }}{{ else }}{{ $action.url | relURL }}{{ end }}" class="button{{ if $action.is_primary }} primary{{ end }}{{ if $action.is_scrolly }} scrolly{{ end }}">{{ $action.label }}</a></li>
                             {{ end }}
                         </ul>
                     {{ end }}
                 </section>
             {{ end }}
-            {{ if .Site.Data.footer.contact_methods.enabled }}
-                {{ if .Site.Data.footer.contact_methods.social_icons }}
+            {{ if hugo.Data.footer.contact_methods.enabled }}
+                {{ if hugo.Data.footer.contact_methods.social_icons }}
                     <ul class="icons social-icons">
-                        {{ range $icon := .Site.Data.footer.contact_methods.social_icons }}
+                        {{ range $icon := hugo.Data.footer.contact_methods.social_icons }}
                             <li>
                                 <a href="{{ $icon.url }}" class="icon {{ $icon.icon }}" aria-label="{{ $icon.title }}" title="{{ $icon.title }}" target="_blank" rel="noopener noreferrer"><span class="label">{{ $icon.title }}</span></a>
                             </li>
                         {{ end }}
                     </ul>
-                {{ else if .Site.Data.footer.contact_methods.methods_col1 }}
+                {{ else if hugo.Data.footer.contact_methods.methods_col1 }}
                     <ul class="icons bulleted">
-                        {{ range $method := .Site.Data.footer.contact_methods.methods_col1 }}
+                        {{ range $method := hugo.Data.footer.contact_methods.methods_col1 }}
                             {{ if eq $method.type "contact_with_text" }}
                                 <li class="icon {{ $method.icon }}">
                                     <h3>{{ $method.title }}</h3>
@@ -41,9 +41,9 @@
                         {{ end }}
                     </ul>
                 {{ end }}
-                {{ if .Site.Data.footer.contact_methods.methods_col2 }}
+                {{ if hugo.Data.footer.contact_methods.methods_col2 }}
                     <ul class="icons bulleted">
-                        {{ range $method := .Site.Data.footer.contact_methods.methods_col2 }}
+                        {{ range $method := hugo.Data.footer.contact_methods.methods_col2 }}
                             {{ if eq $method.type "contact_with_text" }}
                                 <li class="icon {{ $method.icon }}">
                                     <h3>{{ $method.title }}</h3>
@@ -61,7 +61,7 @@
             {{ end }}
         </div>
     </div>
-    <p class="copyright">{{ if .Site.Data.footer.copyright.enabled }}{{ .Site.Data.footer.copyright.text | safeHTML }}<br />{{ end }}
+    <p class="copyright">{{ if hugo.Data.footer.copyright.enabled }}{{ hugo.Data.footer.copyright.text | safeHTML }}<br />{{ end }}
         {{ $item_list := .Site.Menus.footer }}
         {{ $item_len := len $item_list }}
         {{ range $item_idx, $item := $item_list }}
